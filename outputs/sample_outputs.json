@@ -1,0 +1,23 @@
+[
+  {
+    "query": "data/sales.csv ka total revenue batao",
+    "answer": "Total revenue in **data/sales.csv** is **$99,000**.",
+    "tool_calls": [
+      {
+        "name": "csv_analyzer",
+        "args": {
+          "file_path": "data/sales.csv"
+        }
+      },
+      {
+        "name": "csv_analyzer",
+        "args": {
+          "column": "revenue",
+          "file_path": "data/sales.csv"
+        }
+      }
+    ],
+    "tool_count": 2,
+    "latency_seconds": 17.536
+  }
+]

@@ -1,0 +1,10 @@
+langgraph
+langchain-core
+langchain-community
+langchain-groq
+wikipedia
+matplotlib
+grandalf
+python-dotenv
+python-docx
+pytest
