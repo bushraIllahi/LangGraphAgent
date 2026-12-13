@@ -1,23 +1,219 @@
 [
   {
-    "query": "data/sales.csv ka total revenue batao",
-    "answer": "Total revenue in **data/sales.csv** is **$99,000**.",
+    "query": "Who was Alan Turing? Give a short summary.",
+    "answer": "Alan Turing (1912 – 1954) was an English mathematician, logician, and computer scientist best known for his pioneering work in theoretical computer science and artificial intelligence. He formulated the concept of a universal computing machine—now called the **Turing machine**—which formalized the notion of algorithm and computation. During World II, Turing worked at Bletchley Park, where he designed the electromechanical **Colossus** machine that helped break the German Enigma cipher, shortening the war and saving countless lives. After the war, he contributed to early computer design and proposed the **Turing test** as a criterion for machine intelligence. Turing’s groundbreaking ideas laid the foundations for modern computing, but his life was tragically cut short after a 1952 conviction for homosexuality, leading to chemical castration and his death by cyanide poisoning in 1954. He is widely regarded as one of the most influential figures in computer science and a hero of the war effort.",
     "tool_calls": [
       {
-        "name": "csv_analyzer",
+        "name": "wikipedia_search",
         "args": {
-          "file_path": "data/sales.csv"
+          "query": "Alan Turing"
         }
       },
       {
-        "name": "csv_analyzer",
+        "name": "wikipedia_search",
         "args": {
-          "column": "revenue",
-          "file_path": "data/sales.csv"
+          "query": "Alan Turing"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Alan Turing"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Alan Turing biography"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Alan Turing"
         }
       }
     ],
-    "tool_count": 2,
-    "latency_seconds": 17.536
+    "tool_count": 5,
+    "latency_seconds": 8.497
+  },
+  {
+    "query": "If a company's revenue increased from 2000 to 2500, calculate the percentage growth.",
+    "answer": "The revenue grew from $2,000 to $2,500.\n\n\\[\n\\text{Growth \\%} = \\frac{2500-2000}{2000}\\times 100 = \\frac{500}{2000}\\times 100 = 25\\%\n\\]\n\nSo the company experienced a **25 % increase** in revenue.",
+    "tool_calls": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "(2500-2000)/2000*100"
+        }
+      }
+    ],
+    "tool_count": 1,
+    "latency_seconds": 0.852
+  },
+  {
+    "query": "Create a bar chart of the population of Pakistan, India, and Bangladesh in millions: 240, 1430, and 173.",
+    "answer": "Here’s the bar chart you requested:\n\n**Chart:** *Population of Pakistan, India, and Bangladesh (millions)*  \n**File path:** `C:\\Users\\bushr\\OneDrive\\Desktop\\Bushra-data\\postdeg\\Adv SE\\langgraph_agent\\langgraph_agent\\outputs\\population_of_pakistan,_india,_and_bangladesh_(millions).png`\n\nThe chart displays:\n- Pakistan: 240 million  \n- India: 1,430 million  \n- Bangladesh: 173 million\n\nFeel free to open the PNG file to view the visual representation.",
+    "tool_calls": [
+      {
+        "name": "plot_maker",
+        "args": {
+          "kind": "bar",
+          "labels": [
+            "Pakistan",
+            "India",
+            "Bangladesh"
+          ],
+          "title": "Population of Pakistan, India, and Bangladesh (millions)",
+          "values": [
+            240,
+            1430,
+            173
+          ]
+        }
+      }
+    ],
+    "tool_count": 1,
+    "latency_seconds": 1.271
+  },
+  {
+    "query": "Summarize the LangGraph documentation topic and provide an APA 7 reference.",
+    "answer": "**Summary of the LangGraph Documentation**\n\nLangGraph is a framework developed by LangChain for building and orchestrating large‑language‑model (LLM) workflows as directed graphs. The documentation explains how to:\n\n1. **Install and set up** the library and its dependencies.  \n2. **Define core concepts** such as *nodes* (individual LLM calls or custom logic), *edges* (control flow between nodes), and *state* (shared data that flows through the graph).  \n3. **Build a graph** by creating nodes, wiring them together with edges, and specifying how state is passed and updated.  \n4. **Run and debug** the graph, including tools for visualizing execution, inspecting intermediate state, and handling errors.  \n5. **Integrate with external services** (e.g., databases, APIs) and extend the framework with custom callbacks, persistence layers, and memory management.  \n6. **Deploy** the graph in production, covering best practices for scaling, monitoring, and security.\n\nThe documentation is organized into quick‑start guides, tutorials, API references, and advanced usage examples, making it a comprehensive resource for developers who want to create complex, stateful LLM applications without writing boilerplate orchestration code.\n\n---\n\n**APA 7 Reference**\n\nLangChain. (2023). *LangGraph Documentation*. LangChain. https://langchain.com/langgraph/docs",
+    "tool_calls": [
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "LangGraph"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "LangGraph documentation"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "LangGraph library"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "LangGraph library launch date"
+        }
+      },
+      {
+        "name": "citation_generator",
+        "args": {
+          "author": "LangChain",
+          "source": "LangChain",
+          "title": "LangGraph Documentation",
+          "url": "https://langchain.com/langgraph/docs",
+          "year": "2023"
+        }
+      }
+    ],
+    "tool_count": 5,
+    "latency_seconds": 10.667
+  },
+  {
+    "query": "Find the GDP of Pakistan from Wikipedia, then calculate 5% of it.",
+    "answer": "",
+    "tool_calls": [
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan economy Wikipedia"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Economy of Pakistan"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Economy of Pakistan GDP 2023"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Economy of Pakistan - Wikipedia"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2022"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 Wikipedia"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan economy GDP"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 nominal"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 nominal"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 $"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 USD"
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "args": {
+          "query": "Pakistan GDP 2023 (USD)"
+        }
+      }
+    ],
+    "tool_count": 15,
+    "latency_seconds": 86.53
   }
 ]

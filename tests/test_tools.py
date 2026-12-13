@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from agent.tools import calculator, citation_generator, csv_analyzer, plot_maker, text_summarizer
+from agent.main import invoke_with_rate_limit_retry, rate_limit_delay
 
 
 def test_calculator_percentage_growth():
@@ -41,3 +42,32 @@ def test_summarizer_returns_text():
     result = text_summarizer.invoke({"text": text, "num_sentences": 2})
     assert isinstance(result, str)
     assert len(result) > 0
+
+
+def test_rate_limit_is_retried():
+    class RateLimitError(Exception):
+        status_code = 429
+
+    class FlakyApp:
+        calls = 0
+
+        def invoke(self, payload):
+            self.calls += 1
+            if self.calls == 1:
+                raise RateLimitError("Please try again in 100ms.")
+            return {"ok": True}
+
+    delays = []
+    app = FlakyApp()
+    result = invoke_with_rate_limit_retry(app, {}, sleep=delays.append)
+
+    assert result == {"ok": True}
+    assert app.calls == 2
+    assert delays == [0.6]
+
+
+def test_rate_limit_delay_parses_seconds():
+    class RateLimitError(Exception):
+        pass
+
+    assert rate_limit_delay(RateLimitError("try again in 2 seconds"), 0) == 2.5
